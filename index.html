@@ -45,11 +45,76 @@ main#game.hidden{display:none!important}
  #game>.side>.panel:nth-child(3){flex:initial;min-height:120px}
  #game .log{max-height:180px}
 }
+
+/* Floating game HUD */
+main#game{display:block;padding:0;overflow:hidden}
+#game>.boardwrap{width:100%;height:100%;max-height:none;min-height:0;border:0;border-radius:0;padding:0;perspective:1500px;isolation:isolate}
+#game .board{width:min( min(78vw, calc(100vh - 105px)), 920px)}
+#game .side{position:absolute;inset:0;z-index:5;display:block;height:auto;min-height:0;overflow:visible;pointer-events:none}
+#game .side>.panel{position:absolute;pointer-events:auto;color:#fff8e8;background:linear-gradient(145deg,rgba(10,29,26,.88),rgba(13,42,35,.76));border:1px solid rgba(226,199,127,.5);box-shadow:0 10px 30px #0006,inset 0 1px #ffffff18;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:13px;padding:10px 12px;overflow:hidden}
+#game .side>.players-panel{top:12px;left:12px;width:230px;max-width:calc(100% - 24px)}
+#game .side>.turn-panel{right:12px;bottom:12px;width:220px;max-width:calc(100% - 24px)}
+#game .side>.log-panel{left:12px;bottom:12px;width:260px;height:148px;max-width:calc(100% - 24px);display:flex;flex-direction:column}
+#game .side>.panel h2{font-size:13px;line-height:1.15;margin:0 0 6px;color:var(--gold)}
+#game .side>.panel p{font-size:11px;line-height:1.25;margin:5px 0}
+#game .player{font-size:11px;line-height:1.2;padding:4px 0;gap:8px}
+#game .player span{min-width:0;overflow-wrap:anywhere}
+#game .player b{white-space:nowrap;font-size:11px}
+#game #dice{font-size:19px;margin:5px 0}
+#game #roll{padding:8px 12px;font-size:12px}
+#game .log{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:11px}
+#game .log div{padding:4px 0;line-height:1.25}
+#game .board-tools{z-index:8;top:12px;right:12px;align-items:center;pointer-events:auto}
+#game .board-tools button{font-size:11px;padding:7px 9px}
+#game .board-help{z-index:6;left:12px;bottom:168px;font-size:11px}
+#game .info-menu{position:relative;pointer-events:auto}
+#game .info-menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#d7b86e;color:#172b25;font-weight:900}
+#game .info-menu summary::-webkit-details-marker{display:none}
+#game .info-pop{position:absolute;right:0;top:40px;width:220px;padding:12px;border:1px solid #b99a55;border-radius:11px;background:rgba(10,29,26,.96);box-shadow:0 10px 30px #0008;backdrop-filter:blur(12px);font-size:11px}
+#game .info-pop p{margin:7px 0 10px;line-height:1.35}
+#game .hud-hidden .side{display:none}
+#game .hud-hidden .board-help{display:none}
+@media(max-width:850px){
+ main#game{padding:0;overflow:hidden}
+ #game>.boardwrap{height:100%;min-height:0;padding:0}
+ #game .board{width:min(78vw,calc(100dvh - 95px))}
+ #game .side>.players-panel{top:8px;left:8px;width:190px}
+ #game .side>.turn-panel{right:8px;bottom:8px;width:175px}
+ #game .side>.log-panel{left:8px;bottom:8px;width:205px;height:112px}
+ #game .side>.panel{padding:7px 9px}
+ #game .side>.panel h2{font-size:11px;margin-bottom:4px}
+ #game .player{font-size:10px;padding:2px 0}
+ #game .player b{font-size:10px}
+ #game #dice{font-size:15px;margin:3px 0}
+ #game #roll{font-size:10px;padding:6px 8px}
+ #game .log{font-size:9px}
+ #game .board-tools{top:8px;right:8px;gap:4px}
+ #game .board-tools button{font-size:9px;padding:6px 7px}
+ #game .board-help{left:8px;bottom:128px;font-size:9px}
+}
+@media(max-width:560px){
+ #game .side>.players-panel{width:154px}
+ #game .side>.turn-panel{width:145px}
+ #game .side>.log-panel{width:160px;height:100px}
+ #game .side>.panel{padding:6px 7px}
+ #game .player{font-size:9px;gap:3px}
+ #game .player b{font-size:9px}
+ #game .board-tools{max-width:calc(100% - 10px)}
+ #game .board-tools button{font-size:8px;padding:5px 6px}
+ #game .board-help{bottom:112px}
+}
+@media(max-height:560px) and (min-width:561px){
+ #game .side>.players-panel{top:7px}
+ #game .side>.turn-panel{bottom:7px}
+ #game .side>.log-panel{bottom:7px;height:100px}
+ #game .board-help{bottom:115px}
+ #game .side>.panel{padding:6px 9px}
+}
 </style></head><body>
 <header>CỜ TỶ PHÚ <span>VIỆT NAM</span></header>
 <section id="setup" class="setup"><h1>Bắt đầu ván cờ</h1><p>Bản thử nghiệm chơi lần lượt trên cùng một thiết bị, từ 2 đến 4 người.</p>
 <label>Người chơi 1</label><input id="p1" value="Người chơi 1" maxlength="18"><label>Người chơi 2</label><input id="p2" value="Người chơi 2" maxlength="18"><label>Người chơi 3 (không bắt buộc)</label><input id="p3" placeholder="Người chơi 3" maxlength="18"><label>Người chơi 4 (không bắt buộc)</label><input id="p4" placeholder="Người chơi 4" maxlength="18"><button id="start">Bắt đầu chơi</button></section>
-<main id="game" class="hidden"><section class="boardwrap" id="boardwrap"><div class="board-tools"><button type="button" id="resetView">Góc nhìn mặc định</button><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button></div><div class="board-help">Kéo để xoay · Cuộn để phóng to/thu nhỏ</div><div class="board" id="board"></div></section><aside class="side"><section class="panel"><h2>Người chơi</h2><div id="players"></div></section><section class="panel"><h2>Lượt hiện tại</h2><div id="turn"></div><h2 id="dice">⚀ ⚀</h2><button id="roll">Tung xúc xắc</button><p id="hint">Tung hai xúc xắc để di chuyển.</p></section><section class="panel"><h2>Nhật ký</h2><div class="log" id="log"></div></section><section class="panel"><h2>Phiên bản thử nghiệm</h2><p>Bản này chưa có phòng riêng trực tuyến. Kết nối Supabase sẽ được thực hiện ở bước tiếp theo.</p><button class="secondary" onclick="location.reload()">Ván mới</button></section></aside></main>
+<main id="game" class="hidden"><section class="boardwrap" id="boardwrap"><div class="board-tools"><button type="button" id="resetView">Góc nhìn mặc định</button><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button><button type="button" id="hudToggle" aria-expanded="true">Ẩn HUD</button><details class="info-menu"><summary aria-label="Thông tin và ván mới">ⓘ</summary><div class="info-pop"><strong>Phiên bản thử nghiệm</strong><p>Bản này chưa có phòng riêng trực tuyến. Kết nối Supabase sẽ được thực hiện ở bước tiếp theo.</p><button class="secondary" onclick="location.reload()">Ván mới</button></div></details></div><div class="board-help">Kéo để xoay · Cuộn để phóng to/thu nhỏ</div><div class="board" id="board"></div><aside class="side" id="hud"><section class="panel players-panel"><h2>Người chơi</h2><div id="players"></div></section><section class="panel turn-panel"><h2>Lượt hiện tại</h2><div id="turn"></div><h2 id="dice">⚀ ⚀</h2><button id="roll">Tung xúc xắc</button><p id="hint">Tung hai xúc xắc để di chuyển.</p></section><section class="panel log-panel"><h2>Nhật ký</h2><div class="log" id="log"></div></section></aside></section></main>
 <div class="modal" id="modal"><div class="dialog"><h2 id="mt"></h2><p id="mb"></p><div id="ma"></div></div></div>
 <script>
 const provinces=["An Giang","Bà Rịa - Vũng Tàu","Bắc Giang","Bắc Kạn","Bạc Liêu","Bắc Ninh","Bến Tre","Bình Định","Bình Dương","Bình Phước","Bình Thuận","Cà Mau","Cao Bằng","Đắk Lắk","Đắk Nông","Điện Biên","Đồng Nai","Đồng Tháp","Gia Lai","Hà Giang","Hà Nam","Hà Nội","Hà Tĩnh","Hải Dương","Hải Phòng","Hậu Giang","Hòa Bình","Hưng Yên","Khánh Hòa","Kiên Giang","Kon Tum","Lai Châu","Lâm Đồng","Lạng Sơn","Lào Cai","Long An","Nam Định","Nghệ An","Ninh Bình","Ninh Thuận","Phú Thọ","Phú Yên","Quảng Bình","Quảng Nam","Quảng Ngãi","Quảng Ninh","Quảng Trị","Sóc Trăng","Sơn La","Tây Ninh","Thái Bình","Thái Nguyên","Thanh Hóa","Thừa Thiên Huế","Tiền Giang","TP. Hồ Chí Minh","Trà Vinh","Tuyên Quang","Vĩnh Long","Vĩnh Phúc","Yên Bái","Đà Nẵng","Cần Thơ"];
@@ -60,11 +125,11 @@ const colors=["#8c4a36","#d58c35","#c64e48","#d6b84b","#4d9b76","#4e8fc1","#7a65
 const el=id=>document.getElementById(id);function pos(i){if(i<19)return [1,i+1];if(i<36)return [i-17,19];if(i<55)return [19,55-i];return [73-i,1]}
 function log(t){logs.unshift(t);el("log").innerHTML=logs.slice(0,16).map(x=>"<div>"+x+"</div>").join("")}
 function modal(t,b,actions){el("mt").textContent=t;el("mb").textContent=b;el("ma").innerHTML="";actions.forEach(a=>{let x=document.createElement("button");x.textContent=a.label;x.className=a.secondary?"secondary":"";x.onclick=()=>{el("modal").classList.remove("show");a.run()};el("ma").appendChild(x)});el("modal").classList.add("show")}
-function render(){if(!started)return;el("players").innerHTML=players.map((p,i)=>'<div class="player '+(i===turn?'active':'')+'"><span>'+p.token+' '+p.name+'</span><b>'+p.cash.toLocaleString("vi-VN")+' đ</b></div>').join("");el("turn").textContent=players[turn].token+" "+players[turn].name;el("roll").disabled=rolled;spaces.forEach((s,i)=>{let t=document.querySelector('[data-i="'+i+'"]');if(!t)return;t.querySelector(".tokens").textContent=players.filter(p=>p.pos===i).map(p=>p.token).join(" ");if(s.kind==="property")t.querySelector(".owner").textContent=players.find(p=>p.id===s.owner)?.token||""})}
+function render(){if(!started)return;el("players").innerHTML=players.map((p,i)=>'<div class="player '+(i===turn?'active':'')+'"><span>'+p.token+' '+p.name+'</span><b>'+p.cash.toLocaleString("vi-VN")+' đ · '+spaces.filter(s=>s.owner===p.id).length+' tỉnh</b></div>').join("");el("turn").textContent=players[turn].token+" "+players[turn].name;el("roll").disabled=rolled;spaces.forEach((s,i)=>{let t=document.querySelector('[data-i="'+i+'"]');if(!t)return;t.querySelector(".tokens").textContent=players.filter(p=>p.pos===i).map(p=>p.token).join(" ");if(s.kind==="property")t.querySelector(".owner").textContent=players.find(p=>p.id===s.owner)?.token||""})}
 function next(){rolled=false;turn=(turn+1)%players.length;render()}
 function build(){let b=el("board");b.innerHTML="";spaces.forEach((s,i)=>{let [r,c]=pos(i),d=document.createElement("div");d.className="tile "+(s.kind==="property"?"":"special")+("start jail parking goto".includes(s.kind)?" corner":"");d.style.gridRow=r;d.style.gridColumn=c;d.dataset.i=i;if(s.kind==="property"){d.innerHTML='<div class="band"></div><strong></strong><small></small><small class="owner"></small><div class="tokens"></div>';d.querySelector(".band").style.background=colors[Math.floor(provinces.indexOf(s.name)/8)%8];d.querySelector("strong").textContent=s.name;d.querySelector("small").textContent=s.price+" đ"}else d.innerHTML="<strong>"+s.name+"</strong><div class='tokens'></div>";b.appendChild(d)});let c=document.createElement("div");c.className="center";c.innerHTML="<h1>CỜ TỶ PHÚ<br>VIỆT NAM</h1><p>63 tỉnh, thành phố trước sáp nhập</p><h1 id='cd'>⚀ ⚀</h1><p id='msg'>Tung xúc xắc để bắt đầu</p><button id='cr'>Tung xúc xắc</button>";b.appendChild(c);el("cr").onclick=roll;render()}
 function roll(){if(rolled||!started)return;rolled=true;let a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),p=players[turn],old=p.pos;p.pos=(p.pos+a+b)%72;el("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][a]+" "+["","⚀","⚁","⚂","⚃","⚄","⚅"][b];el("cd").textContent=el("dice").textContent;if(old+a+b>=72){p.cash+=200;log(p.name+" đi qua Xuất phát, nhận 200.")}let s=spaces[p.pos];log(p.name+" đến "+s.name+".");el("msg").textContent=p.name+" đến "+s.name;render();if(s.kind==="property"){if(s.owner===undefined)modal("Mua "+s.name,"Giá "+s.price+" đồng. Bạn có "+p.cash+" đồng.",[{label:"Mua đất",run:()=>{if(p.cash>=s.price){p.cash-=s.price;s.owner=p.id;log(p.name+" mua "+s.name)}else log("Không đủ tiền mua "+s.name);render();next()}},{label:"Bỏ qua",secondary:true,run:()=>{log(p.name+" bỏ qua "+s.name);next()}}]);else if(s.owner!==p.id){let o=players.find(x=>x.id===s.owner);p.cash-=s.rent;o.cash+=s.rent;log(p.name+" trả "+s.rent+" đồng tiền thuê cho "+o.name);if(p.cash<0)modal("Thiếu tiền","Bạn đã âm tiền. Bản thử nghiệm chưa xử lý đầy đủ phá sản.",[{label:"Tiếp tục",run:()=>{p.cash=0;render();next()}}]);else next()}else{log("Đây là đất của bạn.");next()}}else special(s,p)}
 function special(s,p){if(s.kind==="tax"){p.cash-=100;log(p.name+" nộp thuế 100.")}else if(s.kind==="start"){p.cash+=200;log(p.name+" nhận 200 tại Xuất phát.")}else if(s.kind==="chance"||s.kind==="chest"){let v=[150,-100,100,50,-80][Math.floor(Math.random()*5)];p.cash+=v;modal(s.name,v>=0?"Bạn nhận "+v+" đồng.":"Bạn trả "+(-v)+" đồng.",[{label:"Tiếp tục",run:()=>{render();next()}}]);log(p.name+" rút thẻ "+s.name+": "+v+" đồng.");return}else if(s.kind==="goto"){p.pos=24;log(p.name+" bị đưa đến Nhà tù.")}else log(p.name+" dừng tại "+s.name+".");render();next()}
-el("start").onclick=()=>{let names=[1,2,3,4].map(i=>el("p"+i).value.trim()).filter(Boolean);if(names.length<2){alert("Cần ít nhất 2 người chơi");return}players=names.map((name,i)=>({id:i,name,token:["🔴","🔵","🟢","🟡"][i],cash:1500,pos:0}));turn=0;started=true;el("setup").classList.add("hidden");el("game").classList.remove("hidden");build();log("Bắt đầu ván với "+players.length+" người chơi.")};el("roll").onclick=roll;
-(function cameraControls(){const board=el("board"),wrap=el("boardwrap");if(!board||!wrap)return;let rx=53,rz=-35,zoom=1,drag=false,sx=0,sy=0,baseX=0,baseZ=0;function apply(){board.style.setProperty("--rx",rx+"deg");board.style.setProperty("--rz",rz+"deg");board.style.setProperty("--zoom",zoom)}function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function fitBoard(){if(window.matchMedia("(max-width: 850px)").matches){board.style.width="min(100%, 68vh)";return}const w=Math.max(120,wrap.clientWidth-150),h=Math.max(120,wrap.clientHeight-145);const fitted=Math.max(120,Math.min(760,w/1.28,h/1.18));board.style.width=fitted+"px";zoom=1;apply()}fitBoard();if("ResizeObserver"in window){const observer=new ResizeObserver(fitBoard);observer.observe(wrap)}else window.addEventListener("resize",fitBoard);wrap.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;drag=true;sx=e.clientX;sy=e.clientY;baseX=rx;baseZ=rz;wrap.setPointerCapture(e.pointerId);board.style.transition="none"});wrap.addEventListener("pointermove",e=>{if(!drag)return;rz=baseZ+(e.clientX-sx)*.45;rx=clamp(baseX-(e.clientY-sy)*.35,18,78);apply()});function stop(){drag=false;board.style.transition="transform .18s ease-out"}wrap.addEventListener("pointerup",stop);wrap.addEventListener("pointercancel",stop);wrap.addEventListener("wheel",e=>{e.preventDefault();zoom=clamp(zoom+(e.deltaY<0?.06:-.06),.65,1.5);apply()},{passive:false});el("zoomIn").onclick=()=>{zoom=clamp(zoom+.1,.65,1.5);apply()};el("zoomOut").onclick=()=>{zoom=clamp(zoom-.1,.65,1.5);apply()};el("resetView").onclick=()=>{rx=53;rz=-35;zoom=1;apply()};apply()})();
+el("start").onclick=()=>{let names=[1,2,3,4].map(i=>el("p"+i).value.trim()).filter(Boolean);if(names.length<2){alert("Cần ít nhất 2 người chơi");return}players=names.map((name,i)=>({id:i,name,token:["🔴","🔵","🟢","🟡"][i],cash:1500,pos:0}));turn=0;started=true;el("setup").classList.add("hidden");el("game").classList.remove("hidden");build();log("Bắt đầu ván với "+players.length+" người chơi.")};el("roll").onclick=roll;el("hudToggle").onclick=()=>{const hidden=el("boardwrap").classList.toggle("hud-hidden");el("hudToggle").textContent=hidden?"Mở HUD":"Ẩn HUD";el("hudToggle").setAttribute("aria-expanded",String(!hidden))};
+(function cameraControls(){const board=el("board"),wrap=el("boardwrap");if(!board||!wrap)return;let rx=53,rz=-35,zoom=1,drag=false,sx=0,sy=0,baseX=0,baseZ=0;function apply(){board.style.setProperty("--rx",rx+"deg");board.style.setProperty("--rz",rz+"deg");board.style.setProperty("--zoom",zoom)}function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function fitBoard(){if(window.matchMedia("(max-width: 850px)").matches){board.style.width="min(100%, 68vh)";return}const w=Math.max(120,wrap.clientWidth-90),h=Math.max(120,wrap.clientHeight-100);const fitted=Math.max(120,Math.min(920,w/1.34,h/1.24));board.style.width=fitted+"px";zoom=1;apply()}fitBoard();if("ResizeObserver"in window){const observer=new ResizeObserver(fitBoard);observer.observe(wrap)}else window.addEventListener("resize",fitBoard);wrap.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;drag=true;sx=e.clientX;sy=e.clientY;baseX=rx;baseZ=rz;wrap.setPointerCapture(e.pointerId);board.style.transition="none"});wrap.addEventListener("pointermove",e=>{if(!drag)return;rz=baseZ+(e.clientX-sx)*.45;rx=clamp(baseX-(e.clientY-sy)*.35,18,78);apply()});function stop(){drag=false;board.style.transition="transform .18s ease-out"}wrap.addEventListener("pointerup",stop);wrap.addEventListener("pointercancel",stop);wrap.addEventListener("wheel",e=>{e.preventDefault();zoom=clamp(zoom+(e.deltaY<0?.06:-.06),.65,1.5);apply()},{passive:false});el("zoomIn").onclick=()=>{zoom=clamp(zoom+.1,.65,1.5);apply()};el("zoomOut").onclick=()=>{zoom=clamp(zoom-.1,.65,1.5);apply()};el("resetView").onclick=()=>{rx=53;rz=-35;zoom=1;apply()};apply()})();
 </script></body></html>
