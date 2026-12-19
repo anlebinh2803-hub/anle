@@ -32,11 +32,11 @@ grant select on public.game_rooms, public.game_room_players to authenticated;
 
 create or replace function public.is_game_room_member(p_room_id uuid)
 returns boolean language sql stable security definer set search_path=public,auth
-as $ select exists(select 1 from public.game_room_players where room_id=p_room_id and user_id=auth.uid()) $;
+as $$ select exists(select 1 from public.game_room_players where room_id=p_room_id and user_id=auth.uid()) $;
 
 create or replace function public.is_game_room_public_waiting(p_room_id uuid)
 returns boolean language sql stable security definer set search_path=public,auth
-as $ select exists(select 1 from public.game_rooms where id=p_room_id and is_public=true and status='waiting') $;
+as $$ select exists(select 1 from public.game_rooms where id=p_room_id and is_public=true and status='waiting') $;
 
 revoke all on function public.is_game_room_member(uuid) from public, anon;
 revoke all on function public.is_game_room_public_waiting(uuid) from public, anon;
