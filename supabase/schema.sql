@@ -74,7 +74,7 @@ begin
   if p_max_players < 2 or p_max_players > 10 then raise exception 'Số người chơi phải từ 2 đến 10.'; end if;
 
   loop
-    v_code := upper(substr(encode(gen_random_bytes(5), 'hex'), 1, 6));
+    v_code := upper(substr(md5(random()::text || clock_timestamp()::text || v_uid::text), 1, 6));
     exit when not exists (select 1 from public.game_rooms where room_code = v_code);
   end loop;
 
