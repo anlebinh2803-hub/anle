@@ -166,6 +166,7 @@ main#game{display:block;padding:0;overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Supabase multiplayer client */
+const el=id=>document.getElementById(id);
 const SUPABASE_URL="https://fpagfnwqtpjtruybmgfv.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_oVvWLrkV2E5j_G5hbKoElA_FpbByEtK";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -195,7 +196,7 @@ const specials=[["XUẤT PHÁT","start"],["CƠ HỘI","chance"],["THUẾ","tax"]
 const specialAt={0:0,8:1,16:2,24:3,32:4,40:5,48:6,56:7,64:8};
 const spaces=Array.from({length:72},(_,i)=>{if(specialAt[i]!==undefined)return {name:specials[specialAt[i]][0],kind:specials[specialAt[i]][1],index:i};let n=i-1-Math.floor((i-1)/8);return {name:provinces[n],kind:"property",index:i,price:100+n*10,rent:Math.max(20,Math.round((100+n*10)*.18))}});
 const colors=["#8c4a36","#d58c35","#c64e48","#d6b84b","#4d9b76","#4e8fc1","#7a65a8","#5b9ca0"];let players=[],turn=0,rolled=false,started=false,logs=[];
-const el=id=>document.getElementById(id);function pos(i){if(i<19)return [1,i+1];if(i<36)return [i-17,19];if(i<55)return [19,55-i];return [73-i,1]}
+function pos(i){if(i<19)return [1,i+1];if(i<36)return [i-17,19];if(i<55)return [19,55-i];return [73-i,1]}
 function log(t){logs.unshift(t);el("log").innerHTML=logs.slice(0,16).map(x=>"<div>"+x+"</div>").join("")}
 function modal(t,b,actions){el("mt").textContent=t;el("mb").textContent=b;el("ma").innerHTML="";actions.forEach(a=>{let x=document.createElement("button");x.textContent=a.label;x.className=a.secondary?"secondary":"";x.onclick=()=>{el("modal").classList.remove("show");a.run()};el("ma").appendChild(x)});el("modal").classList.add("show")}
 function render(){if(!started)return;el("players").innerHTML=players.map((p,i)=>'<div class="player '+(i===turn?'active':'')+'"><span>'+p.token+' '+p.name+'</span><b>'+p.cash.toLocaleString("vi-VN")+' đ · '+spaces.filter(s=>s.owner===p.id).length+' tỉnh</b></div>').join("");el("turn").textContent=players[turn].token+" "+players[turn].name;el("roll").disabled=rolled||!!(onlineUser&&players[turn].id!==onlineUser.id);el("dice").textContent=(stateDice[0]||1)+" "+(stateDice[1]||1);el("log").innerHTML=logs.slice(0,12).map(x=>"<div>"+escapeHtml(x)+"</div>").join("");spaces.forEach((s,i)=>{let t=document.querySelector('[data-i="'+i+'"]');if(!t)return;t.querySelector(".tokens").textContent=players.filter(p=>p.pos===i).map(p=>p.token).join(" ");if(s.kind==="property")t.querySelector(".owner").textContent=players.find(p=>p.id===s.owner)?.token||""});let cr=el("cr");if(cr)cr.disabled=rolled||!!(onlineUser&&players[turn].id!==onlineUser.id)}
