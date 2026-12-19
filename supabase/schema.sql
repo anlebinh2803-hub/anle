@@ -28,6 +28,8 @@ create index if not exists game_rooms_public_waiting_idx
 alter table public.game_rooms enable row level security;
 alter table public.game_room_players enable row level security;
 
+grant select on public.game_rooms, public.game_room_players to authenticated;
+
 create or replace function public.is_game_room_member(p_room_id uuid)
 returns boolean language sql stable security definer set search_path=public,auth
 as $ select exists(select 1 from public.game_room_players where room_id=p_room_id and user_id=auth.uid()) $;
