@@ -46,12 +46,12 @@ grant execute on function public.is_game_room_public_waiting(uuid) to authentica
 drop policy if exists "Read public waiting rooms or own rooms" on public.game_rooms;
 create policy "Read public waiting rooms or own rooms"
 on public.game_rooms for select to authenticated
-using (is_game_room_public_waiting(id) or is_game_room_member(id));
+using (is_game_room_member(id));
 
 drop policy if exists "Read players in joined or public waiting rooms" on public.game_room_players;
 create policy "Read players in joined or public waiting rooms"
 on public.game_room_players for select to authenticated
-using (public.is_game_room_member(room_id) or public.is_game_room_public_waiting(room_id));
+using (public.is_game_room_member(room_id));
 
 create or replace function public.create_game_room(
   p_player_name text,
@@ -88,7 +88,7 @@ begin
   );
 
   insert into public.game_rooms(room_code, host_id, is_public, max_players, status, state)
-  values (v_code, v_uid, coalesce(p_is_public, false), p_max_players, 'waiting', v_state)
+  values (v_code, v_uid, false, p_max_players, 'waiting', v_state)
   returning * into v_room;
 
   insert into public.game_room_players(room_id, user_id, player_name)
@@ -122,6 +122,7 @@ begin
   where room_code = upper(trim(coalesce(p_room_code, '')))
   for update;
   if not found then raise exception 'Không tìm thấy phòng với mã này.'; end if;
+  if v_room.is_public then raise exception 'Chế độ phòng công khai đã tắt. Chỉ có thể tham gia phòng riêng bằng mã.'; end if;
 
   if exists(select 1 from public.game_room_players where room_id=v_room.id and user_id=v_uid) then
     return jsonb_build_object('room', to_jsonb(v_room), 'state', v_room.state);
@@ -336,3 +337,10 @@ begin
   alter publication supabase_realtime add table public.game_rooms;
 exception when duplicate_object then null;
 end $$;
+
+-- Disable public-room discovery for existing installations; existing room data is preserved.
+revoke all on function public.is_game_room_public_waiting(uuid) from public, anon, authenticated;
+drop policy if exists "Read public waiting rooms or own rooms" on public.game_rooms;
+create policy "Read private rooms only for members" on public.game_rooms for select to authenticated using (public.is_game_room_member(id));
+drop policy if exists "Read players in joined or public waiting rooms" on public.game_room_players;
+create policy "Read players in joined private rooms" on public.game_room_players for select to authenticated using (public.is_game_room_member(room_id));
