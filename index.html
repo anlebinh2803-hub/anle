@@ -3,137 +3,6 @@
 <style>
 :root{color-scheme:dark;--bg:#102b25;--panel:#194237;--gold:#f4ca70;--cream:#fff8e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#285847,#102b25 70%);color:var(--cream);font:15px system-ui}header{padding:18px 24px;border-bottom:1px solid #ffffff22;font-weight:900;font-size:24px}header span{color:var(--gold)}main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.setup,.panel,.boardwrap{background:var(--panel);border:1px solid #497364;border-radius:14px;padding:16px}.setup{max-width:600px;margin:7vh auto}.setup h1,h2{color:var(--gold)}input{display:block;width:100%;padding:11px;margin:6px 0 12px;border-radius:8px;border:1px solid #739082;background:#0d2922;color:white}button{border:0;border-radius:9px;background:var(--gold);color:#28251b;font-weight:800;padding:10px 14px;cursor:pointer}button:disabled{opacity:.4}.secondary{background:#345f50;color:white}.boardwrap{background:radial-gradient(ellipse at 50% 40%,#29483f,#10231f 75%);padding:clamp(22px,5vw,56px);border:1px solid #b99a55;box-shadow:inset 0 0 35px #0008;perspective:1400px;perspective-origin:50% 42%;overflow:hidden;min-height:520px;display:flex;align-items:center;justify-content:center;position:relative;touch-action:none;cursor:grab}.boardwrap:active{cursor:grabbing}.board{--rx:53deg;--rz:-35deg;--zoom:1;--pan-x:0px;--pan-y:0px;position:relative;display:grid;grid-template-columns:repeat(19,minmax(0,1fr));grid-template-rows:repeat(19,minmax(18px,1fr));width:min(100%,900px);aspect-ratio:1;background:linear-gradient(145deg,#244b40,#102c27 65%,#0b211d);gap:2px;transform:translate3d(var(--pan-x),var(--pan-y),0) rotateX(var(--rx)) rotateZ(var(--rz)) scale(var(--zoom));transform-origin:50% 50%;transform-style:preserve-3d;transition:transform .18s ease-out;box-shadow:0 28px 0 #65431f,0 34px 0 #3e2918,0 45px 55px #000b;border:8px solid #d0ad62;border-radius:5px;will-change:transform;user-select:none}.board:before{content:"";position:absolute;inset:-8px;transform:translateZ(-22px);background:linear-gradient(135deg,#b58c45,#60401f);border:2px solid #e2c77f;box-shadow:0 0 0 3px #4b321b;pointer-events:none}.tile{cursor:pointer;transition:filter .12s,box-shadow .12s}.tile.hovered{filter:brightness(1.13);outline:2px solid #f4cd73;outline-offset:-2px;z-index:5}.tile.selected{outline:3px solid #e8b94e;outline-offset:-3px;z-index:6;box-shadow:0 0 14px #f4cd73aa,0 2px 2px #0005}.tile{background:linear-gradient(145deg,#fffdf2,#e9dfc7);color:#24352e;border:1px solid #a99d7d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1px;overflow:hidden;font-size:clamp(5px,.7vw,10px);line-height:1.08;position:relative;transform:translateZ(3px);box-shadow:0 2px 2px #0005}.tile strong{overflow-wrap:anywhere}.tile small{font-size:.85em}.tile.special{background:#f1e0b6}.tile.corner{background:linear-gradient(145deg,#ffe8a1,#d9b65e)}.tile .band{box-shadow:0 1px 3px #0005}.center{transform:translateZ(7px);box-shadow:inset 0 0 35px #0008,0 5px 10px #0005}.center h1{letter-spacing:2px;text-shadow:0 3px 0 #6b4b20,0 5px 12px #0008}.board-tools{position:absolute;z-index:4;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.board-tools button{padding:8px 11px;background:#d7b86e;color:#172b25;box-shadow:0 3px 0 #765628}.board-help{position:absolute;z-index:3;left:12px;bottom:12px;color:#f8e9c2;background:#102b25cc;border:1px solid #b99a55;border-radius:8px;padding:7px 10px;font-size:12px;pointer-events:none}.tile .tokens{font-size:clamp(8px,1vw,15px);text-shadow:0 1px 2px #fff}.band{position:absolute;top:0;left:0;right:0;height:4px}.tokens{font-size:12px}.center{grid-column:2/19;grid-row:2/19;background:#12372d;border:3px solid #c5a85f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:8px}.center h1{font-size:clamp(17px,3vw,42px);color:var(--gold);margin:0}.center p{margin:0}.side{display:flex;flex-direction:column;gap:12px}.player{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff20}.active{color:var(--gold);font-weight:bold}.log{max-height:220px;overflow:auto;font-size:12px}.log div{padding:5px 0;border-bottom:1px solid #ffffff18}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{max-width:420px;width:100%;padding:20px;background:#194237;border:1px solid #789785;border-radius:14px}.dialog h2{color:var(--gold)}@media(max-width:850px){.boardwrap{min-height:430px;padding:34px 18px}.board{width:min(100%,680px)}main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}@media(max-width:520px){.boardwrap{min-height:340px;padding:40px 8px}.board{border-width:5px}.board-tools{top:7px;right:7px}.board-tools button{font-size:10px;padding:6px 8px}.board-help{font-size:9px;left:7px;bottom:7px}header{font-size:19px;padding:13px}.boardwrap{padding:3px}.tile{font-size:4.5px}.tokens{font-size:8px}.center{padding:3px;gap:3px}.center h1{font-size:14px}.center p{font-size:8px}.center button{font-size:9px;padding:5px}.side{grid-template-columns:1fr}.side .panel:last-child{grid-column:auto}}
 
-/* Desktop: keep the complete game inside one viewport. */
-html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
-body{height:100vh;height:100dvh;display:flex;flex-direction:column}
-header{flex:0 0 48px;height:48px;min-height:48px;padding:0 18px;display:flex;align-items:center;font-size:21px;line-height:1}
-main#game{flex:1 1 auto;width:100%;max-width:none;height:auto;min-height:0;margin:0;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;overflow:hidden}
-main#game.hidden{display:none!important}
-#game>.boardwrap{width:100%;height:100%;min-width:0;min-height:0;max-height:100%;padding:48px 42px 38px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;perspective:1400px}
-#game .board{flex:0 0 auto;width:min(100%,760px);max-width:none;aspect-ratio:1;height:auto;min-height:0}
-#game>.side{height:100%;min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-#game>.side>.panel{flex:0 0 auto;min-height:0;padding:10px 12px;border-radius:10px;overflow:hidden}
-#game>.side>.panel h2{font-size:15px;line-height:1.15;margin:0 0 6px}
-#game>.side>.panel p{font-size:12px;line-height:1.25;margin:5px 0 7px}
-#game .player{padding:4px 0;font-size:12px;line-height:1.2}
-#game #dice{font-size:20px;margin:5px 0}
-#game #roll{padding:8px 12px;font-size:13px}
-#game>.side>.panel:nth-child(3){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-#game .log{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-#game .log div{padding:4px 0;line-height:1.25}
-#game>.side>.panel:last-child button{padding:7px 11px;font-size:12px}
-#game .board-tools{top:8px;right:8px}
-#game .board-help{left:8px;bottom:8px}
-@media(min-width:851px) and (max-height:650px){
- header{flex-basis:44px;height:44px;min-height:44px}
- main#game{padding:8px;gap:8px;grid-template-columns:minmax(0,1fr) 276px}
- #game>.boardwrap{padding:42px 34px 32px}
- #game>.side{gap:7px}
- #game>.side>.panel{padding:7px 10px}
- #game>.side>.panel h2{font-size:13px;margin-bottom:4px}
- #game>.side>.panel p{font-size:11px;margin:3px 0 5px}
- #game .player{padding:3px 0;font-size:11px}
-}
-@media(max-width:850px){
- html,body{height:auto;min-height:100%;overflow:auto}
- body{display:block}
- header{height:auto;min-height:44px;padding:10px 14px}
- main#game{height:auto;min-height:0;display:grid;grid-template-columns:1fr;padding:8px;overflow:visible}
- #game>.boardwrap{height:min(68vh,620px);min-height:320px;padding:40px 12px 32px}
- #game>.boardwrap .board{width:min(100%,68vh)}
- #game>.side{height:auto;overflow:visible}
- #game>.side>.panel:nth-child(3){flex:initial;min-height:120px}
- #game .log{max-height:180px}
-}
-
-/* Floating game HUD */
-main#game{display:block;padding:0;overflow:hidden}
-#game>.boardwrap{width:100%;height:100%;max-height:none;min-height:0;border:0;border-radius:0;padding:0;perspective:1500px;isolation:isolate}
-#game .board{width:min( min(78vw, calc(100vh - 105px)), 920px)}
-#game .side{position:absolute;inset:0;z-index:5;display:block;height:auto;min-height:0;overflow:visible;pointer-events:none}
-#game .side>.panel{position:absolute;pointer-events:auto;color:#fff8e8;background:linear-gradient(145deg,rgba(10,29,26,.88),rgba(13,42,35,.76));border:1px solid rgba(226,199,127,.5);box-shadow:0 10px 30px #0006,inset 0 1px #ffffff18;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:13px;padding:10px 12px;overflow:hidden}
-#game .side>.players-panel{top:12px;left:12px;width:230px;max-width:calc(100% - 24px)}
-#game .side>.turn-panel{right:12px;bottom:12px;width:220px;max-width:calc(100% - 24px)}
-#game .side>.log-panel{left:12px;bottom:12px;width:260px;height:148px;max-width:calc(100% - 24px);display:flex;flex-direction:column}
-#game .side>.panel h2{font-size:13px;line-height:1.15;margin:0 0 6px;color:var(--gold)}
-#game .side>.panel p{font-size:11px;line-height:1.25;margin:5px 0}
-#game .player{font-size:11px;line-height:1.2;padding:4px 0;gap:8px}
-#game .player span{min-width:0;overflow-wrap:anywhere}
-#game .player b{white-space:nowrap;font-size:11px}
-#game #dice{font-size:19px;margin:5px 0}
-#game #roll{padding:8px 12px;font-size:12px}
-#game .log{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:11px}
-#game .log div{padding:4px 0;line-height:1.25}
-#game .board-tools{z-index:8;top:12px;right:12px;align-items:center;pointer-events:auto}
-#game .board-tools button{font-size:11px;padding:7px 9px}
-#game .board-help{z-index:6;left:12px;bottom:168px;font-size:11px}
-#game .info-menu{position:relative;pointer-events:auto}
-#game .info-menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#d7b86e;color:#172b25;font-weight:900}
-#game .info-menu summary::-webkit-details-marker{display:none}
-#game .info-pop{position:absolute;right:0;top:40px;width:220px;padding:12px;border:1px solid #b99a55;border-radius:11px;background:rgba(10,29,26,.96);box-shadow:0 10px 30px #0008;backdrop-filter:blur(12px);font-size:11px}
-#game .info-pop p{margin:7px 0 10px;line-height:1.35}
-#game .hud-hidden .side{display:none}
-#game .hud-hidden .board-help{display:none}
-@media(max-width:850px){
- main#game{padding:0;overflow:hidden}
- #game>.boardwrap{height:100%;min-height:0;padding:0}
- #game .board{width:min(78vw,calc(100dvh - 95px))}
- #game .side>.players-panel{top:8px;left:8px;width:190px}
- #game .side>.turn-panel{right:8px;bottom:8px;width:175px}
- #game .side>.log-panel{left:8px;bottom:8px;width:205px;height:112px}
- #game .side>.panel{padding:7px 9px}
- #game .side>.panel h2{font-size:11px;margin-bottom:4px}
- #game .player{font-size:10px;padding:2px 0}
- #game .player b{font-size:10px}
- #game #dice{font-size:15px;margin:3px 0}
- #game #roll{font-size:10px;padding:6px 8px}
- #game .log{font-size:9px}
- #game .board-tools{top:8px;right:8px;gap:4px}
- #game .board-tools button{font-size:9px;padding:6px 7px}
- #game .board-help{left:8px;bottom:128px;font-size:9px}
-}
-@media(max-width:560px){
- #game .side>.players-panel{width:154px}
- #game .side>.turn-panel{width:145px}
- #game .side>.log-panel{width:160px;height:100px}
- #game .side>.panel{padding:6px 7px}
- #game .player{font-size:9px;gap:3px}
- #game .player b{font-size:9px}
- #game .board-tools{max-width:calc(100% - 10px)}
- #game .board-tools button{font-size:8px;padding:5px 6px}
- #game .board-help{bottom:112px}
-}
-@media(max-height:560px) and (min-width:561px){
- #game .side>.players-panel{top:7px}
- #game .side>.turn-panel{bottom:7px}
- #game .side>.log-panel{bottom:7px;height:100px}
- #game .board-help{bottom:115px}
- #game .side>.panel{padding:6px 9px}
-}
-
-/* HUD overlay placement: panels are children of the board viewport, never a side column. */
-#game{display:block!important;grid-template-columns:minmax(0,1fr)!important;padding:0!important;gap:0!important;overflow:hidden!important}
-#game>#boardwrap{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important}
-#boardwrap>#hud{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;flex:none!important;z-index:6!important;overflow:visible!important;pointer-events:none!important}
-#boardwrap>#hud>.panel{position:absolute!important;display:block!important;flex:none!important;pointer-events:auto!important;margin:0!important;box-sizing:border-box!important;background:rgba(9,31,26,.82)!important;border:1px solid rgba(226,199,127,.42)!important;box-shadow:0 8px 26px rgba(0,0,0,.28)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
-#boardwrap>#hud>.players-panel{top:12px!important;left:12px!important;right:auto!important;bottom:auto!important;width:230px!important;max-width:calc(100% - 24px)!important}
-#boardwrap>#hud>.turn-panel{top:auto!important;left:auto!important;right:12px!important;bottom:12px!important;width:220px!important;max-width:calc(100% - 24px)!important}
-#boardwrap>#hud>.log-panel{top:auto!important;left:12px!important;right:auto!important;bottom:12px!important;width:260px!important;height:148px!important;max-width:calc(100% - 24px)!important;display:flex!important;flex-direction:column!important}
-#boardwrap>#hud .log{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;max-height:none!important}
-#boardwrap>.board-tools{z-index:10!important;pointer-events:auto!important}
-#boardwrap>.board-help{z-index:8!important;pointer-events:none!important}
-#boardwrap>.board{position:relative;z-index:1}
-#boardwrap.hud-hidden>#hud{display:none!important}
-@media(max-width:850px){
- #boardwrap>#hud>.players-panel{top:8px!important;left:8px!important;width:190px!important}
- #boardwrap>#hud>.turn-panel{right:8px!important;bottom:8px!important;width:175px!important}
- #boardwrap>#hud>.log-panel{left:8px!important;bottom:8px!important;width:205px!important;height:112px!important}
-}
-@media(max-width:560px){
- #boardwrap>#hud>.players-panel{width:154px!important}
- #boardwrap>#hud>.turn-panel{width:145px!important}
- #boardwrap>#hud>.log-panel{width:160px!important;height:100px!important}
-}
 
 /* Online lobby */
 .online-setup{max-width:560px;margin:3vh auto;max-height:92vh;overflow:auto;padding:20px}
@@ -152,53 +21,29 @@ main#game{display:block;padding:0;overflow:hidden}
 .lobby-players{display:grid;gap:6px}
 .lobby-player{padding:7px 9px;background:#102f27;border-radius:8px;font-size:13px}
 .lobby-actions{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:520px){.online-setup{margin:12px;padding:14px;max-height:calc(100dvh - 72px)}.online-actions button{flex:1}.room-card{align-items:flex-start}}
-.bot-setup{margin:16px 0;padding:14px;border:1px solid rgba(244,205,115,.35);border-radius:12px;background:rgba(8,35,28,.45)}.bot-setup h2{margin:0 0 6px;color:#f4cd73;font-size:18px}.bot-setup p{margin:0 0 10px;font-size:13px;color:#d8e3dc}.bot-setup label{margin-top:8px}.bot-setup button{margin-top:12px;width:100%}
+.bot-setup{margin:13px 0;padding:11px;border:1px solid rgba(244,205,115,.35);border-radius:12px;background:rgba(8,35,28,.45)}
+.bot-setup h2{margin:0 0 4px;color:#f4cd73;font-size:14px}
+.bot-setup p{margin:0 0 10px;font-size:11px;color:#d8e3dc}
+.bot-setup label{margin-top:8px}
+.bot-setup button{margin-top:12px;width:100%}
 
-#boardMount{display:flex;align-items:center;justify-content:center;width:min(82vw,calc(100dvh - 100px),900px);height:auto;max-height:94%;aspect-ratio:1;flex:0 0 auto;position:relative;z-index:1}#boardMount .board{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1;transform:none!important;position:relative!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;touch-action:none!important}#boardMount canvas{outline:none}#boardwrap{perspective:none!important}#boardwrap>.board-tools{z-index:12}#boardwrap>.board-help{z-index:11}
-@media(max-width:850px){#boardMount{width:min(90vw,calc(100dvh - 100px));height:auto;max-height:94%;aspect-ratio:1}}
-
-/* Full-bleed WebGL game viewport: render the scene across the entire screen. */
+/* Explicit application states */
 html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0;overflow:hidden;background:#10231f}
 body{position:relative;background:#10231f}
-main#game{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;background:#10231f!important;z-index:20}
-#game>#boardwrap,#boardwrap{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;display:block!important;background:#10231f!important;perspective:none!important}
-#boardMount{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;display:block!important;overflow:hidden!important;z-index:1!important}
-#boardMount canvas,#boardMount>#boardCanvas{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;outline:none;touch-action:none!important;cursor:grab}
-#boardwrap>#hud{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:6!important;pointer-events:none!important}
-#boardwrap>#hud>.panel,#boardwrap>.board-tools,#boardwrap .board-tools button,#boardwrap .info-menu{pointer-events:auto!important}
-#boardwrap>.board-help{pointer-events:none!important}
-#boardwrap.hud-hidden>#hud{display:none!important}
-@media(max-width:850px){
- html,body{width:100%;height:100%;overflow:hidden}
- main#game{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important}
- #game>#boardwrap,#boardwrap{height:100%!important;min-height:0!important}
- #boardMount{width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important}
-}
-
-
-/* Final viewport sizing: the renderer and its mount are true viewport layers. */
-header span{margin-left:.3em}
-main#game{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
-#game>#boardwrap,#boardwrap{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
-#boardMount{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;display:block!important;z-index:1!important;overflow:hidden!important}
-#boardMount canvas,#boardMount>#boardCanvas{position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;z-index:1!important;touch-action:none!important}
-#boardwrap>#hud{position:absolute!important;inset:0!important;z-index:6!important;pointer-events:none!important}
-#boardwrap>#hud>.panel,#boardwrap>.board-tools,#boardwrap .info-menu{pointer-events:auto!important}
-
-
-/* Two-column lobby: 3D showcase at left, scrollable setup at right. */
-body:has(#lobbyShell){overflow:hidden;background:radial-gradient(ellipse at 28% 45%,#285847 0%,#10231f 72%)}
-#lobbyShell{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,420px);gap:0;min-width:0;min-height:0}
-#lobbyStage{position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(54,100,79,.42),rgba(7,23,20,.12) 68%);border-right:1px solid rgba(226,199,127,.22)}
-#lobbyBoardMount{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
-#lobbyBoardMount canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+.hidden{display:none!important}
+#lobbyShell{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,420px);gap:0;min-width:0;min-height:0;background:radial-gradient(ellipse at 28% 45%,#285847 0%,#10231f 72%)}
+#lobbyShell.hidden{display:none!important}
+#lobbyStage{position:relative;min-width:0;min-height:0;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(54,100,79,.42),rgba(7,23,20,.12) 68%);border-right:1px solid rgba(226,199,127,.22);isolation:isolate}
+#lobbyBoardMount,#gameBoardMount{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+#lobbyBoardMount{z-index:0;background:transparent}
+#gameBoardMount{z-index:1;background:#10231f}
+#lobbyBoardMount>canvas,#gameBoardMount>canvas,#lobbyBoardMount>.board-fallback,#gameBoardMount>.board-fallback{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none}
 .stage-caption{position:absolute;z-index:3;top:24px;left:28px;display:flex;flex-direction:column;gap:4px;pointer-events:none;text-shadow:0 2px 8px #000}
 .stage-caption span,.lobby-brand>span{color:#f4ca70;font-size:27px}
 .stage-caption b{letter-spacing:2px;font-size:15px}
 .stage-caption small{color:#d5e2d9;font-size:12px}
 .stage-help{position:absolute;z-index:3;bottom:20px;left:24px;color:#e5d8b8;background:#102b25b8;border:1px solid #b99a5566;border-radius:8px;padding:8px 11px;font-size:11px;pointer-events:none}
-#setup.lobby-panel{position:relative;inset:auto;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:22px 22px 28px;border:0;border-left:1px solid #ffffff12;border-radius:0;background:linear-gradient(180deg,rgba(18,52,43,.98),rgba(9,31,26,.98));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#setup.lobby-panel{position:relative;inset:auto;z-index:2;width:100%;height:100%;min-height:0;max-width:none;max-height:none;margin:0;padding:clamp(12px,2vh,20px) clamp(12px,1.8vw,20px) 18px;border:0;border-left:1px solid #ffffff12;border-radius:0;background:linear-gradient(180deg,rgba(18,52,43,.98),rgba(9,31,26,.98));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable}
 .lobby-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .lobby-brand>span{font-size:35px;line-height:1}
 .lobby-brand h1{font-size:20px;line-height:1.2;margin:0;color:#f4ca70}
@@ -210,56 +55,100 @@ body:has(#lobbyShell){overflow:hidden;background:radial-gradient(ellipse at 28% 
 #offlinePanel label,#onlinePanel label{display:block;font-size:12px;color:#dce8df;margin:9px 0 4px}
 #offlinePanel input,#offlinePanel select,#onlinePanel input,#onlinePanel select{width:100%;margin:0;padding:9px 10px;font-size:13px}
 .lobby-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#offlinePanel .bot-setup{margin:13px 0;padding:11px}
-#offlinePanel .bot-setup h2{margin:0 0 4px;font-size:14px}
-#offlinePanel .bot-setup p{font-size:11px;margin:0}
-#offlinePanel .lobby-actions{margin-top:16px}
-#offlinePanel #startBotGame{width:100%;padding:13px;background:#e7c16a;color:#1b2c24;font-size:14px}
-.offline-player-list{margin:14px 0 8px;padding:12px;border:1px solid rgba(244,205,115,.28);border-radius:11px;background:rgba(8,35,28,.32)}.offline-player-list>h2{font-size:14px!important;margin:0 0 8px!important}.offline-player-row{display:grid;grid-template-columns:8px minmax(0,1fr) 104px 92px;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff18}.offline-player-row:last-child{border-bottom:0}.offline-player-row .swatch{width:8px;height:30px;border-radius:8px}.offline-player-row input,.offline-player-row select{min-width:0;width:100%;margin:0!important;padding:7px 6px!important;font-size:11px!important}.offline-player-row .role-select{font-weight:700}.lobby-instructions{font-size:10px;color:#b9cfc2;text-align:center;margin:12px 0 0}
+.offline-player-list{margin:14px 0 8px;padding:12px;border:1px solid rgba(244,205,115,.28);border-radius:11px;background:rgba(8,35,28,.32)}
+.offline-player-list>h2{font-size:14px!important;margin:0 0 8px!important}
+.offline-player-row{display:grid;grid-template-columns:7px minmax(76px,1fr) minmax(0,1.35fr) minmax(62px,.78fr);gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff18}
+.offline-player-row:last-child{border-bottom:0}
+.offline-player-row .swatch{width:8px;height:30px;border-radius:8px}
+.offline-player-row input,.offline-player-row select{min-width:0;max-width:100%;width:100%;margin:0!important;padding:7px 5px!important;font-size:clamp(9px,.72vw,11px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.offline-player-row .role-select{font-weight:700}
+.lobby-instructions{font-size:10px;color:#b9cfc2;text-align:center;margin:12px 0 0}
+#offlinePanel .lobby-actions{position:sticky;bottom:0;z-index:5;margin:8px -2px 0;padding:10px 2px 4px;background:linear-gradient(180deg,rgba(9,31,26,.82),rgba(9,31,26,.99) 28%)}
+#offlinePanel #startBotGame{width:100%;margin:0;padding:13px;background:#e7c16a;color:#1b2c24;font-size:14px}
 #onlinePanel .online-actions{margin:12px 0}
 #onlinePanel .public-rooms{max-height:180px}
 #onlinePanel .join-row{margin-top:12px}
 #setup .lobby-box{padding-top:8px}
-@media(max-width:900px){#lobbyShell{grid-template-columns:minmax(0,1fr) minmax(310px,38vw)}#setup.lobby-panel{padding:17px 15px}}
-@media(max-width:680px){body:has(#lobbyShell){overflow:auto}#lobbyShell{position:relative;min-height:100dvh;height:auto;display:flex;flex-direction:column}#lobbyStage{height:42dvh;min-height:260px;flex:none;border-right:0;border-bottom:1px solid #ffffff22}#setup.lobby-panel{height:auto;min-height:58dvh;overflow:visible;padding:18px 16px 28px}.stage-caption{top:12px;left:14px}.stage-help{left:12px;bottom:10px;font-size:9px}}
 
-
-/* Keep the preview canvas inside the left stage; move it into the game viewport after starting. */
-#lobbyStage{flex:1 1 auto!important;min-width:0!important;width:auto!important;height:100vh!important;height:100dvh!important}
-#lobbyBoardMount{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;display:block!important}
-#lobbyBoardMount>#boardMount{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;display:block!important}
-#lobbyBoardMount canvas{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important}
-@media(max-width:680px){#lobbyStage{height:42dvh!important;min-height:260px!important}}
-
-#lobbyStage #boardMount{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;z-index:1!important}
-#lobbyStage #boardMount canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important}
-#gameBoardMount{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;overflow:hidden!important}
-#gameBoardMount canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important}
-#game>#boardwrap{z-index:1}
-#game #hud{z-index:6}
-
-/* Lobby 3D stage: dedicated mount avoids legacy #boardMount fullscreen rules. */
-#lobbyStage{background:transparent!important;isolation:isolate!important;position:relative!important;flex:1 1 auto!important;min-width:0!important;height:100dvh!important}
-#lobbyBoardMount{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;background:transparent!important;z-index:0!important;pointer-events:auto!important}
-#lobbyBoardMount>canvas,#lobbyBoardMount>#board{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;z-index:0!important}
-#lobbyStage .stage-caption,#lobbyStage .stage-help{z-index:10!important;pointer-events:none!important}
-#lobbyStage .stage-caption{background:transparent!important}
-#setup.lobby-panel{z-index:20!important;pointer-events:auto!important}
-@media(max-width:680px){#lobbyStage{height:42dvh!important;min-height:260px!important;flex:none!important}}
-/* Lobby refinements: responsive player rows, contained setup scroll, and safe action visibility. */
-#setup.lobby-panel{height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:clamp(12px,2vh,20px) clamp(12px,1.8vw,20px) 18px!important;scrollbar-gutter:stable}
-.offline-player-row{grid-template-columns:7px minmax(76px,1fr) minmax(0,1.35fr) minmax(62px,.78fr)!important;gap:6px!important}
-.offline-player-row input,.offline-player-row select{min-width:0!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,.72vw,11px)!important;padding:7px 5px!important}
-.offline-player-row .seat-name{width:100%;text-overflow:ellipsis}
-#offlinePanel .lobby-actions{position:sticky;bottom:-1px;z-index:5;margin:8px -2px 0!important;padding:10px 2px 4px;background:linear-gradient(180deg,rgba(9,31,26,.82),rgba(9,31,26,.99) 28%)}
-#offlinePanel #startBotGame{margin:0!important}
-@media(max-width:900px){.offline-player-row{grid-template-columns:7px minmax(68px,.9fr) minmax(0,1.25fr) minmax(58px,.72fr)!important;gap:5px!important}}
-@media(max-width:680px){#setup.lobby-panel{height:auto!important;min-height:58dvh!important;max-height:calc(100dvh - 42dvh)!important;overflow-y:auto!important;padding:14px 14px max(18px,env(safe-area-inset-bottom))!important}.offline-player-row{grid-template-columns:7px minmax(74px,1fr) minmax(0,1.2fr) minmax(60px,.72fr)!important}.offline-player-row input,.offline-player-row select{font-size:10px!important}.stage-caption{max-width:calc(100% - 24px)}}
+/* Playing state: full-viewport board with floating HUD. */
+main#game{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;min-width:0;min-height:0;margin:0;padding:0;display:block;overflow:hidden;background:#10231f;z-index:20}
+main#game.hidden{display:none!important}
+#game>#boardwrap{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;display:block;background:#10231f;perspective:none;isolation:isolate}
+#gameBoardMount{z-index:1}
+#gameBoardMount>canvas{z-index:1;touch-action:none;cursor:grab}
+#boardwrap>.board-tools{position:absolute;z-index:10;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;pointer-events:auto}
+#boardwrap>.board-tools button{padding:7px 9px;font-size:11px;background:#d7b86e;color:#172b25;box-shadow:0 3px 0 #765628}
+#boardwrap>.board-help{position:absolute;z-index:8;left:12px;bottom:168px;color:#f8e9c2;background:#102b25cc;border:1px solid #b99a55;border-radius:8px;padding:7px 10px;font-size:11px;pointer-events:none}
+#hud{position:absolute;inset:0;z-index:6;display:block;overflow:visible;pointer-events:none}
+#hud>.panel{position:absolute;display:block;pointer-events:auto;margin:0;box-sizing:border-box;color:#fff8e8;background:linear-gradient(145deg,rgba(10,29,26,.88),rgba(13,42,35,.76));border:1px solid rgba(226,199,127,.5);box-shadow:0 10px 30px #0006,inset 0 1px #ffffff18;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:13px;padding:10px 12px;overflow:hidden}
+#hud>.players-panel{top:12px;left:12px;width:230px;max-width:calc(100% - 24px)}
+#hud>.turn-panel{right:12px;bottom:12px;width:220px;max-width:calc(100% - 24px)}
+#hud>.log-panel{left:12px;bottom:12px;width:260px;height:148px;max-width:calc(100% - 24px);display:flex;flex-direction:column}
+#hud .panel h2{font-size:13px;line-height:1.15;margin:0 0 6px;color:var(--gold)}
+#hud .panel p{font-size:11px;line-height:1.25;margin:5px 0}
+#hud .player{font-size:11px;line-height:1.2;padding:4px 0;gap:8px}
+#hud .player span{min-width:0;overflow-wrap:anywhere}
+#hud .player b{white-space:nowrap;font-size:11px}
+#hud #dice{font-size:19px;margin:5px 0}
+#hud #roll{padding:8px 12px;font-size:12px}
+#hud .log{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:11px}
+#hud .log div{padding:4px 0;line-height:1.25}
+#boardwrap.hud-hidden>#hud{display:none}
+#boardwrap.hud-hidden>.board-help{display:none}
+#boardwrap .info-menu{position:relative;pointer-events:auto}
+#boardwrap .info-menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#d7b86e;color:#172b25;font-weight:900}
+#boardwrap .info-menu summary::-webkit-details-marker{display:none}
+#boardwrap .info-pop{position:absolute;right:0;top:40px;width:220px;padding:12px;border:1px solid #b99a55;border-radius:11px;background:rgba(10,29,26,.96);box-shadow:0 10px 30px #0008;backdrop-filter:blur(12px);font-size:11px}
+#boardwrap .info-pop p{margin:7px 0 10px;line-height:1.35}
+#legacyBoardControls{display:none!important}
+@media(max-width:900px){#lobbyShell{grid-template-columns:minmax(0,1fr) minmax(310px,38vw)}#setup.lobby-panel{padding:17px 15px}.offline-player-row{grid-template-columns:7px minmax(68px,.9fr) minmax(0,1.25fr) minmax(58px,.72fr);gap:5px}}
+@media(max-width:680px){
+ #lobbyShell{position:fixed;grid-template-columns:minmax(0,1fr);grid-template-rows:42dvh minmax(0,1fr);height:100dvh}
+ #lobbyStage{height:42dvh;min-height:0;border-right:0;border-bottom:1px solid #ffffff22}
+ #setup.lobby-panel{height:100%;min-height:0;max-height:none;overflow-y:auto;padding:14px 14px max(18px,env(safe-area-inset-bottom))}
+ .stage-caption{top:12px;left:14px}.stage-help{left:12px;bottom:10px;font-size:9px}
+ .offline-player-row{grid-template-columns:7px minmax(74px,1fr) minmax(0,1.2fr) minmax(60px,.72fr)}
+ .offline-player-row input,.offline-player-row select{font-size:10px!important}
+}
+@media(max-width:850px){
+ #boardwrap>.board-tools{top:8px;right:8px;gap:4px}
+ #boardwrap>.board-tools button{font-size:9px;padding:6px 7px}
+ #boardwrap>.board-help{left:8px;bottom:128px;font-size:9px}
+ #hud>.players-panel{top:8px;left:8px;width:190px}
+ #hud>.turn-panel{right:8px;bottom:8px;width:175px}
+ #hud>.log-panel{left:8px;bottom:8px;width:205px;height:112px}
+ #hud>.panel{padding:7px 9px}
+ #hud .panel h2{font-size:11px;margin-bottom:4px}
+ #hud .player{font-size:10px;padding:2px 0}
+ #hud .player b{font-size:10px}
+ #hud #dice{font-size:15px;margin:3px 0}
+ #hud #roll{font-size:10px;padding:6px 8px}
+ #hud .log{font-size:9px}
+}
+@media(max-width:560px){
+ #hud>.players-panel{width:154px}
+ #hud>.turn-panel{width:145px}
+ #hud>.log-panel{width:160px;height:100px}
+ #hud>.panel{padding:6px 7px}
+ #hud .player{font-size:9px;gap:3px}
+ #hud .player b{font-size:9px}
+ #boardwrap>.board-tools{max-width:calc(100% - 10px)}
+ #boardwrap>.board-tools button{font-size:8px;padding:5px 6px}
+ #boardwrap>.board-help{bottom:112px}
+}
+@media(max-height:560px) and (min-width:561px){
+ #hud>.players-panel{top:7px}
+ #hud>.turn-panel,#hud>.log-panel{bottom:7px}
+ #hud>.log-panel{height:100px}
+ #boardwrap>.board-help{bottom:115px}
+ #hud>.panel{padding:6px 9px}
+}
+@media(max-width:520px){.online-setup{margin:12px;padding:14px;max-height:calc(100dvh - 72px)}.online-actions button{flex:1}.room-card{align-items:flex-start}}
 </style></head><body>
 <div id="lobbyShell">
 <section id="lobbyStage" aria-label="Sân khấu bàn cờ 3D">
  <div class="stage-caption"><span>★</span><b>CỜ TỶ PHÚ VIỆT NAM</b><small>63 tỉnh thành trước sáp nhập</small></div>
- <div id="lobbyBoardMount"><div id="boardMount" class="board-mount"></div></div>
+ <div id="lobbyBoardMount" aria-label="Bàn cờ 3D ở sảnh chờ"></div>
  <div class="stage-help">Kéo trái để trượt · Kéo phải để xoay · Cuộn để zoom</div>
 </section>
 <section id="setup" class="setup online-setup lobby-panel">
@@ -285,7 +174,7 @@ body:has(#lobbyShell){overflow:hidden;background:radial-gradient(ellipse at 28% 
 <p id="setupStatus" class="setup-status"></p></div>
 </section>
 </div>
-<main id="game" class="hidden"><section class="boardwrap" id="boardwrap"><div class="board-tools"><button type="button" id="resetView">Góc nhìn mặc định</button><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button><button type="button" id="hudToggle" aria-expanded="true">Ẩn HUD</button><details class="info-menu"><summary aria-label="Thông tin và ván mới">ⓘ</summary><div class="info-pop"><strong>Phiên bản thử nghiệm</strong><p>Phiên bản thử nghiệm multiplayer. Tạo phòng riêng hoặc công khai để chơi cùng bạn bè.</p><button class="secondary" onclick="location.reload()">Ván mới</button></div></details></div><div class="board-help" id="boardHelp">Đang khởi tạo bàn cờ 3D…</div><div id="gameBoardMount" class="board-mount"></div><div id="legacyBoardControls" style="display:none"><span id="cd">⚀ ⚀</span><span id="msg">Tung xúc xắc để bắt đầu</span><button id="cr">Tung xúc xắc</button></div><aside class="side" id="hud"><section class="panel players-panel"><h2>Người chơi</h2><div id="players"></div></section><section class="panel turn-panel"><h2>Lượt hiện tại</h2><div id="turn"></div><h2 id="dice">⚀ ⚀</h2><button id="roll">Tung xúc xắc</button><p id="hint">Tung hai xúc xắc để di chuyển.</p></section><section class="panel log-panel"><h2>Nhật ký</h2><div class="log" id="log"></div></section></aside></section></main>
+<main id="game" class="hidden" aria-label="Ván chơi"><section class="boardwrap" id="boardwrap"><div class="board-tools"><button type="button" id="resetView">Góc nhìn mặc định</button><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button><button type="button" id="hudToggle" aria-expanded="true">Ẩn HUD</button><details class="info-menu"><summary aria-label="Thông tin và ván mới">ⓘ</summary><div class="info-pop"><strong>Phiên bản thử nghiệm</strong><p>Phiên bản thử nghiệm multiplayer. Tạo phòng riêng hoặc công khai để chơi cùng bạn bè.</p><button class="secondary" onclick="location.reload()">Ván mới</button></div></details></div><div class="board-help" id="boardHelp">Đang khởi tạo bàn cờ 3D…</div><div id="gameBoardMount" class="board-mount"></div><div id="legacyBoardControls" style="display:none"><span id="cd">⚀ ⚀</span><span id="msg">Tung xúc xắc để bắt đầu</span><button id="cr">Tung xúc xắc</button></div><aside class="side" id="hud"><section class="panel players-panel"><h2>Người chơi</h2><div id="players"></div></section><section class="panel turn-panel"><h2>Lượt hiện tại</h2><div id="turn"></div><h2 id="dice">⚀ ⚀</h2><button id="roll">Tung xúc xắc</button><p id="hint">Tung hai xúc xắc để di chuyển.</p></section><section class="panel log-panel"><h2>Nhật ký</h2><div class="log" id="log"></div></section></aside></section></main>
 <div class="modal" id="modal"><div class="dialog"><h2 id="mt"></h2><p id="mb"></p><div id="ma"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
 <script>
@@ -299,10 +188,10 @@ let onlineUser=null,onlineRoomId=null,onlineRoom=null,roomChannel=null,remoteSta
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setupStatus(t){const n=el("setupStatus");if(n)n.textContent=t}
 async function ensureOnlineUser(){if(!sb)throw new Error("Không tải được thư viện Supabase từ CDN. Hãy kiểm tra mạng rồi tải lại trang.");if(onlineUser)return onlineUser;if(authPromise)return authPromise;authPromise=(async()=>{const {data,error}=await sb.auth.getSession();if(error)throw error;if(data.session?.user){onlineUser=data.session.user;return onlineUser}const r=await sb.auth.signInAnonymously();if(r.error)throw new Error("Đăng nhập ẩn danh thất bại. Kiểm tra Authentication → Sign In / Providers → Allow anonymous sign-ins. Chi tiết: "+r.error.message);if(!r.data?.user)throw new Error("Supabase không trả về tài khoản sau khi đăng nhập ẩn danh.");onlineUser=r.data.user;return onlineUser})();try{return await authPromise}finally{authPromise=null}}
-function setRemoteState(state){if(!state)return;remoteState=state;players=state.players||[];turn=Number(state.turn||0);rolled=!!state.rolled;started=!!state.started;logs=state.logs||[];stateDice=state.dice||[1,1];const owners=state.property_owners||{};spaces.forEach((s,i)=>{if(s.kind==="property"){const owner=owners[String(i)];s.owner=owner||undefined}});if(started){el("lobbyShell").classList.add("hidden");el("game").classList.remove("hidden");if(!window.game3d)build();showGameBoard();render();maybePromptProperty()}else renderLobby()}
+function setRemoteState(state){if(!state)return;remoteState=state;players=state.players||[];turn=Number(state.turn||0);rolled=!!state.rolled;started=!!state.started;logs=state.logs||[];stateDice=state.dice||[1,1];const owners=state.property_owners||{};spaces.forEach((s,i)=>{if(s.kind==="property"){const owner=owners[String(i)];s.owner=owner||undefined}});if(started){if(!window.game3d)build();setAppState("playing");render();maybePromptProperty()}else{setAppState("lobby");renderLobby()}}
 function maybePromptProperty(){if(!onlineUser||!remoteState||remoteState.pending_property===null||remoteState.pending_property===undefined)return;const current=players[turn];if(!current||current.id!==onlineUser.id)return;const idx=Number(remoteState.pending_property);if(pendingPromptFor===onlineRoomId+":"+idx)return;pendingPromptFor=onlineRoomId+":"+idx;const s=spaces[idx];const price=s?.price||100;modal("Mua "+(s?.name||"tỉnh"),"Giá "+price.toLocaleString("vi-VN")+" đồng. Bạn có "+current.cash.toLocaleString("vi-VN")+" đồng.",[{label:"Mua đất",run:()=>onlineAction("buy")},{label:"Bỏ qua",secondary:true,run:()=>onlineAction("skip")}])}
 async function onlineAction(action){try{const {data,error}=await sb.rpc("game_room_action",{p_room_id:onlineRoomId,p_action:action});if(error)throw error;pendingPromptFor=null;onlineRoom=data.room||onlineRoom;setRemoteState(data.state)}catch(e){alert(e.message||"Không thể thực hiện lượt chơi.")}}
-function showGameBoard(){const st=window.game3d,canvas=st?.renderer?.domElement;const target=el("gameBoardMount");if(canvas&&target&&canvas.parentElement!==target){target.appendChild(canvas);requestAnimationFrame(()=>{st.resize?.();st.fitToView?.()})}}
+function setAppState(next){const lobby=el("lobbyShell"),game=el("game"),target=next==="playing"?el("gameBoardMount"):el("lobbyBoardMount");if(!lobby||!game||!target)return;lobby.classList.toggle("hidden",next==="playing");game.classList.toggle("hidden",next!=="playing");document.body.dataset.appState=next;const st=window.game3d,canvas=st?.renderer?.domElement||document.querySelector(".board-fallback");if(canvas&&canvas.parentElement!==target)target.appendChild(canvas);requestAnimationFrame(()=>{if(st?.resize)st.resize();if(st?.fitToView)st.fitToView()})}\nfunction showGameBoard(){setAppState("playing")}
 function renderLobby(){if(!onlineRoom||!onlineUser)return;const st=onlineRoom.state||remoteState||{};const ps=st.players||[];const host=onlineRoom.host_id===onlineUser.id;const url=location.origin+location.pathname+"?room="+encodeURIComponent(onlineRoom.room_code);el("setup").classList.remove("hidden");el("setup").innerHTML='<div class="lobby-box"><h1>Phòng '+(onlineRoom.is_public?"công khai":"riêng tư")+'</h1><p>Mã phòng — gửi mã hoặc đường dẫn này cho bạn bè.</p><div class="lobby-code">'+escapeHtml(onlineRoom.room_code)+'</div><div class="lobby-actions"><button id="copyInvite">Sao chép lời mời</button>'+(host?'<button id="startOnline" class="secondary" '+(ps.length<2?'disabled':'')+'>Bắt đầu ván</button>':'')+'<button id="backLobby" class="secondary">Quay lại</button></div><p>Người chơi: '+ps.length+' / '+onlineRoom.max_players+' · '+(onlineRoom.status==="playing"?"Đang chơi":"Đang chờ")+'</p><div class="lobby-players">'+ps.map(p=>'<div class="lobby-player">'+escapeHtml(p.token)+" "+escapeHtml(p.name)+(p.id===onlineRoom.host_id?" · Chủ phòng":"")+'</div>').join("")+'</div><p id="lobbyStatus" class="setup-status">'+(host?"Bạn là chủ phòng. Có thể bắt đầu khi có ít nhất 2 người.":"Đang chờ chủ phòng bắt đầu...")+'</p></div>';el("copyInvite").onclick=async()=>{try{await navigator.clipboard.writeText("Tham gia Cờ Tỷ Phú Việt Nam: "+url);el("lobbyStatus").textContent="Đã sao chép đường dẫn mời."}catch(e){el("lobbyStatus").textContent="Mã phòng: "+onlineRoom.room_code}};const startBtn=el("startOnline");if(startBtn)startBtn.onclick=async()=>{startBtn.disabled=true;const {data,error}=await sb.rpc("start_game_room",{p_room_id:onlineRoomId});if(error){startBtn.disabled=false;alert(error.message);return}onlineRoom=data.room;setRemoteState(data.state)};el("backLobby").onclick=()=>{if(roomChannel)sb.removeChannel(roomChannel);roomChannel=null;onlineRoomId=null;onlineRoom=null;location.href=location.pathname};}
 async function enterRoom(result){onlineRoom=result.room;onlineRoomId=onlineRoom.id;remoteState=result.state;pendingPromptFor=null;if(roomChannel)await sb.removeChannel(roomChannel);roomChannel=sb.channel("game-room-"+onlineRoomId).on("postgres_changes",{event:"UPDATE",schema:"public",table:"game_rooms",filter:"id=eq."+onlineRoomId},payload=>{onlineRoom=payload.new;setRemoteState(payload.new.state)}).subscribe();setRemoteState(result.state);if(onlineRoom.status==="playing")setRemoteState(onlineRoom.state)}
 async function createOnlineRoom(isPublic=false){const button=el(isPublic?"createPublic":"createPrivate");try{if(!window.supabase?.createClient)throw new Error("Chưa tải được thư viện Supabase. Hãy tải lại trang hoặc kiểm tra kết nối mạng.");if(button){button.disabled=true;button.dataset.oldText=button.textContent;button.textContent="Đang tạo phòng..."}setupStatus("Đang kết nối và tạo phòng...");await ensureOnlineUser();const name=el("playerName")?.value.trim()||"";const max=Number(el("maxPlayers")?.value||3);const {data,error}=await sb.rpc("create_game_room",{p_player_name:name,p_max_players:max,p_is_public:isPublic});if(error)throw error;if(!data?.room||!data?.state)throw new Error("Supabase chưa trả về dữ liệu phòng. Hãy kiểm tra bạn đã chạy toàn bộ schema.sql chưa.");await enterRoom(data)}catch(e){console.error("createOnlineRoom failed:",e);setupStatus("Không tạo được phòng: "+(e.message||String(e)))}finally{if(button){button.disabled=false;button.textContent=button.dataset.oldText|| (isPublic?"Tạo phòng công khai":"Tạo phòng riêng")}}}
@@ -335,7 +224,7 @@ function render(){if(!started)return;el("players").innerHTML=players.map((p,i)=>
 function next(){rolled=false;turn=(turn+1)%players.length;render();if(localBotGame&&players[turn]?.isBot)scheduleBotTurn()}
 function renderBoardFallback(mount,message="Đang dùng chế độ hiển thị dự phòng"){if(!mount)return;mount.innerHTML="";const style=document.createElement("style");style.textContent=".board-fallback{position:absolute;inset:0;margin:auto;width:min( min(76vw, calc(100dvh - 110px)), 760px);aspect-ratio:1;display:grid;grid-template-columns:repeat(19,minmax(0,1fr));grid-template-rows:repeat(19,minmax(0,1fr));gap:2px;padding:8px;background:linear-gradient(145deg,#d8b66d,#5a3a20 70%);border:3px solid #f0d28c;box-shadow:0 24px 50px #0009;transform:perspective(1200px) rotateX(48deg) rotateZ(-28deg);transform-style:preserve-3d}.board-fallback .fb-tile{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2px;background:linear-gradient(145deg,#fff8e7,#d9c9a8);color:#26372e;border:1px solid #8e7954;font:700 clamp(5px,.65vw,9px)/1.05 system-ui}.board-fallback .fb-tile:nth-child(4n){background:#e8c979}.board-fallback .fb-center{grid-column:2/19;grid-row:2/19;background:radial-gradient(circle,#28614d,#0d2c25 70%);border:3px solid #e3bf6c;border-radius:8px;color:#f6d88e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;box-shadow:inset 0 0 35px #0009}.board-fallback .fb-center b{font:900 clamp(17px,2.5vw,32px) Georgia,serif;letter-spacing:2px}.board-fallback .fb-center span{font-size:clamp(8px,1vw,13px);color:#f5ead1}@media(max-width:680px){.board-fallback{width:min(90vw,calc(100dvh - 100px));transform:perspective(1000px) rotateX(48deg) rotateZ(-28deg) scale(.9)}}";document.head.appendChild(style);const board=document.createElement("div");board.className="board-fallback";const n=spaces.length;spaces.forEach((sp,i)=>{const tile=document.createElement("div");tile.className="fb-tile";let col,row;if(i<19){col=19-i;row=19}else if(i<38){col=1;row=19-(i-19)}else if(i<57){col=i-38+1;row=1}else{col=19;row=i-57+1}tile.style.gridColumn=col;tile.style.gridRow=row;tile.textContent=sp.name;board.appendChild(tile)});const center=document.createElement("div");center.className="fb-center";center.innerHTML="<b>CỜ TỶ PHÚ<br>VIỆT NAM</b><span>63 TỈNH, THÀNH PHỐ · BẢN ĐỒ VIỆT NAM</span><small>"+message+"</small>";board.appendChild(center);mount.appendChild(board);const help=el("boardHelp")||document.querySelector("#lobbyStage .stage-help");if(help)help.textContent="Bàn cờ đang ở chế độ dự phòng · Tải lại trang để thử kết nối 3D"}
 function build(){
- const lobbyVisible=!!el("lobbyShell")&&!el("lobbyShell").classList.contains("hidden");const mount=lobbyVisible?el("lobbyBoardMount"):(el("gameBoardMount")||el("boardMount"));if(!mount)throw new Error("Không tìm thấy vùng mount bàn cờ 3D.");const host=document.createElement("div");host.id="board";host.className="board";mount.appendChild(host);host.style.display="block";
+ const mount=el("lobbyBoardMount");if(!mount)throw new Error("Không tìm thấy mount bàn cờ sảnh chờ.");const host=document.createElement("div");host.id="board";host.className="board";mount.appendChild(host);host.style.display="block";
  if(!window.THREE){renderBoardFallback(mount,"Không tải được thư viện 3D");return}
  try{
  const T=window.THREE,scene=new T.Scene();scene.background=new T.Color("#10231f");scene.fog=null;
@@ -410,7 +299,7 @@ function build(){
  el("resetView").onclick=()=>{st.zoom=1;st.theta=Math.PI/4;st.phi=.83;st.target.set(0,0,0);st.previousView=null;st.focusIndex=null;draw()};
  el("cr").onclick=roll;
  function draw(){const r=distance();camera.position.set(st.target.x+r*Math.sin(st.phi)*Math.cos(st.theta),st.target.y+r*Math.cos(st.phi),st.target.z+r*Math.sin(st.phi)*Math.sin(st.theta));camera.lookAt(st.target);renderer.render(scene,camera)}
- function fitToView(){const rect=mount.getBoundingClientRect();const w=Math.max(1,rect.width),h=Math.max(1,rect.height);camera.aspect=w/h;camera.updateProjectionMatrix();st.target.set(0,0,0);st.theta=Math.PI/4;st.phi=.83;st.zoom=1;st.previousView=null;st.focusIndex=null;st.velocity.set(0,0,0);st.angularVelocity=0;st.phiVelocity=0;draw()}
+ function fitToView(){const view=renderer.domElement.parentElement||mount;const rect=view.getBoundingClientRect();const w=Math.max(1,rect.width),h=Math.max(1,rect.height);camera.aspect=w/h;camera.updateProjectionMatrix();st.target.set(0,0,0);st.theta=Math.PI/4;st.phi=.83;st.zoom=1;st.previousView=null;st.focusIndex=null;st.velocity.set(0,0,0);st.angularVelocity=0;st.phiVelocity=0;draw()}
  window.game3d.draw=draw;window.game3d.fitToView=fitToView;fitToView();renderer.render(scene,camera);
  let last=performance.now();function animate(now){if(!window.game3d)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(st.damping&&!pointers.size){if(st.velocity.lengthSq()>.000001||Math.abs(st.angularVelocity)>.00001||Math.abs(st.phiVelocity)>.00001){st.target.add(st.velocity);st.velocity.multiplyScalar(.90);st.theta+=st.angularVelocity;st.angularVelocity*=.90;st.phi=Math.max(.04,Math.min(Math.PI/2.12,st.phi+st.phiVelocity));st.phiVelocity*=.90;clampTarget();draw()}}if(!pointers.size&&!st.autoPaused&&!started){st.theta+=st.autoRotateSpeed*dt*.08;draw()}else if(!pointers.size)draw();requestAnimationFrame(animate)}requestAnimationFrame(animate);
 
@@ -421,7 +310,7 @@ function updateBoard3D(){const st=window.game3d;if(!st)return;const clearGroup=g
 function roll(){if(onlineRoomId){onlineAction("roll");return}if(rolled||!started)return;rolled=true;let a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),p=players[turn],old=p.pos;p.pos=(p.pos+a+b)%BOARD_COUNT;el("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][a]+" "+["","⚀","⚁","⚂","⚃","⚄","⚅"][b];el("cd").textContent=el("dice").textContent;if(old+a+b>=BOARD_COUNT){p.cash+=200;log(p.name+" đi qua Xuất phát, nhận 200.")}let s=spaces[p.pos];log(p.name+" đến "+s.name+".");el("msg").textContent=p.name+" đến "+s.name;render();if(s.kind==="property"){if(s.owner===undefined)modal("Mua "+s.name,"Giá "+s.price+" đồng. Bạn có "+p.cash+" đồng.",[{label:"Mua đất",run:()=>{if(p.cash>=s.price){p.cash-=s.price;s.owner=p.id;log(p.name+" mua "+s.name)}else log("Không đủ tiền mua "+s.name);render();next()}},{label:"Bỏ qua",secondary:true,run:()=>{log(p.name+" bỏ qua "+s.name);next()}}]);else if(s.owner!==p.id){let o=players.find(x=>x.id===s.owner);p.cash-=s.rent;o.cash+=s.rent;log(p.name+" trả "+s.rent+" đồng tiền thuê cho "+o.name);if(p.cash<0)modal("Thiếu tiền","Bạn đã âm tiền. Bản thử nghiệm chưa xử lý đầy đủ phá sản.",[{label:"Tiếp tục",run:()=>{p.cash=0;render();next()}}]);else next()}else{log("Đây là đất của bạn.");next()}}else special(s,p)}
 function special(s,p){if(s.kind==="tax"){p.cash-=100;log(p.name+" nộp thuế 100.")}else if(s.kind==="start"){p.cash+=200;log(p.name+" nhận 200 tại Xuất phát.")}else if(s.kind==="chance"||s.kind==="chest"){let v=[150,-100,100,50,-80][Math.floor(Math.random()*5)];p.cash+=v;modal(s.name,v>=0?"Bạn nhận "+v+" đồng.":"Bạn trả "+(-v)+" đồng.",[{label:"Tiếp tục",run:()=>{render();next()}}]);log(p.name+" rút thẻ "+s.name+": "+v+" đồng.");return}else if(s.kind==="goto"){p.pos=19;log(p.name+" bị đưa đến Nhà tù.")}else log(p.name+" dừng tại "+s.name+".");render();next()}
 function scheduleBotTurn(){if(botTimer)clearTimeout(botTimer);botTimer=setTimeout(()=>{botTimer=null;if(!localBotGame||!started||!players[turn]?.isBot||rolled)return;roll()},850)}
-function startBotGame(){el("lobbyShell").classList.add("hidden");localBotGame=true;onlineRoomId=null;onlineRoom=null;remoteState=null;botDifficulty=el("botDifficulty").value;const cash=Number(el("startingCash")?.value||1500),rows=[...document.querySelectorAll(".offline-player-row")],tokens=["🪷","🚂","🏯","⛵"];players=rows.map((row,i)=>{const name=row.querySelector(".seat-name")?.value.trim()||("Người chơi "+(i+1)),role=row.querySelector(".role-select")?.value||(i===0?"human":"bot"),type=Number(row.querySelector(".token-select")?.value||0);return{id:i===0?"human":"seat-"+i,name,token:tokens[type],tokenType:type,cash,pos:0,isBot:role==="bot"}});if(!players.length)players=[{id:"human",name:el("offlinePlayerName").value.trim()||"Bạn",token:"🪷",tokenType:0,cash,pos:0,isBot:false}];if(!players.some(p=>!p.isBot))players[0].isBot=false;const count=players.filter(p=>p.isBot).length;spaces.forEach(s=>{delete s.owner});turn=0;rolled=false;started=true;logs=[];stateDice=[1,1];el("setup").classList.add("hidden");el("game").classList.remove("hidden");if(!window.game3d)build();showGameBoard();render();log("Bắt đầu ván chơi với "+count+" bot. Đến lượt bạn!");render()}
+function startBotGame(){localBotGame=true;onlineRoomId=null;onlineRoom=null;remoteState=null;botDifficulty=el("botDifficulty").value;const cash=Number(el("startingCash")?.value||1500),rows=[...document.querySelectorAll(".offline-player-row")],tokens=["🪷","🚂","🏯","⛵"];players=rows.map((row,i)=>{const name=row.querySelector(".seat-name")?.value.trim()||("Người chơi "+(i+1)),role=row.querySelector(".role-select")?.value||(i===0?"human":"bot"),type=Number(row.querySelector(".token-select")?.value||0);return{id:i===0?"human":"seat-"+i,name,token:tokens[type],tokenType:type,cash,pos:0,isBot:role==="bot"}});if(!players.length)players=[{id:"human",name:el("offlinePlayerName").value.trim()||"Bạn",token:"🪷",tokenType:0,cash,pos:0,isBot:false}];if(!players.some(p=>!p.isBot))players[0].isBot=false;const count=players.filter(p=>p.isBot).length;spaces.forEach(s=>{delete s.owner});turn=0;rolled=false;started=true;logs=[];stateDice=[1,1];if(!window.game3d)build();setAppState("playing");render();log("Bắt đầu ván chơi với "+count+" bot. Đến lượt bạn!");render()}
 function renderOfflinePlayerRows(){const host=el("offlinePlayerRows");if(!host)return;const total=Number(el("botCount")?.value||2)+1,colors=["#d64d43","#4b8fc6","#4caa78","#e4bd4e","#8a6ab0","#df914b","#55b8ad","#df7bb1","#eee2ce","#a97858"],labels=["Nón Lá & Hoa Sen","Tàu Thống Nhất","Tháp Rùa","Thuyền Buồm Hạ Long"],previous=[...host.querySelectorAll(".offline-player-row")].map(r=>({name:r.querySelector(".seat-name")?.value,type:r.querySelector(".token-select")?.value,role:r.querySelector(".role-select")?.value}));host.innerHTML=Array.from({length:total},(_,i)=>{const p=previous[i]||{},name=p.name||(i===0?(el("offlinePlayerName")?.value||"Người chơi"):(i===1?"Máy An":"Máy "+(i+1)));return '<div class="offline-player-row"><span class="swatch" style="background:'+colors[i%colors.length]+'"></span><input class="seat-name" aria-label="Tên người chơi '+(i+1)+'" maxlength="18" value="'+escapeHtml(name)+'"><select class="token-select" aria-label="Quân cờ người chơi '+(i+1)+'">'+labels.map((x,j)=>'<option value="'+j+'" '+(Number(p.type??i%4)===j?"selected":"")+'>'+x+'</option>').join("")+'</select><select class="role-select" aria-label="Loại người chơi '+(i+1)+'"><option value="human" '+((p.role||(i===0?"human":"bot"))==="human"?"selected":"")+'">Người</option><option value="bot" '+((p.role||(i===0?"human":"bot"))==="bot"?"selected":"")+'">Máy</option></select></div>'}).join("");const first=host.querySelector(".seat-name");if(first)first.addEventListener("input",()=>{const n=el("offlinePlayerName");if(n)n.value=first.value})}
 el("botCount").addEventListener("change",renderOfflinePlayerRows);renderOfflinePlayerRows();
 el("startBotGame").onclick=startBotGame;
