@@ -28,30 +28,28 @@ create index if not exists game_rooms_public_waiting_idx
 alter table public.game_rooms enable row level security;
 alter table public.game_room_players enable row level security;
 
+create or replace function public.is_game_room_member(p_room_id uuid)
+returns boolean language sql stable security definer set search_path=public,auth
+as $ select exists(select 1 from public.game_room_players where room_id=p_room_id and user_id=auth.uid()) $;
+
+create or replace function public.is_game_room_public_waiting(p_room_id uuid)
+returns boolean language sql stable security definer set search_path=public,auth
+as $ select exists(select 1 from public.game_rooms where id=p_room_id and is_public=true and status='waiting') $;
+
+revoke all on function public.is_game_room_member(uuid) from public, anon;
+revoke all on function public.is_game_room_public_waiting(uuid) from public, anon;
+grant execute on function public.is_game_room_member(uuid) to authenticated;
+grant execute on function public.is_game_room_public_waiting(uuid) to authenticated;
+
 drop policy if exists "Read public waiting rooms or own rooms" on public.game_rooms;
 create policy "Read public waiting rooms or own rooms"
 on public.game_rooms for select to authenticated
-using (
-  (is_public = true and status = 'waiting')
-  or exists (
-    select 1 from public.game_room_players rp
-    where rp.room_id = game_rooms.id and rp.user_id = auth.uid()
-  )
-);
+using (is_game_room_public_waiting(id) or is_game_room_member(id));
 
 drop policy if exists "Read players in joined or public waiting rooms" on public.game_room_players;
 create policy "Read players in joined or public waiting rooms"
 on public.game_room_players for select to authenticated
-using (
-  exists (
-    select 1 from public.game_room_players mine
-    where mine.room_id = game_room_players.room_id and mine.user_id = auth.uid()
-  )
-  or exists (
-    select 1 from public.game_rooms r
-    where r.id = game_room_players.room_id and r.is_public = true and r.status = 'waiting'
-  )
-);
+using (public.is_game_room_member(room_id) or public.is_game_room_public_waiting(room_id));
 
 create or replace function public.create_game_room(
   p_player_name text,
