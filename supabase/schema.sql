@@ -224,9 +224,9 @@ begin
     v_d1 := 1 + floor(random()*6)::integer;
     v_d2 := 1 + floor(random()*6)::integer;
     v_old := coalesce((v_player->>'pos')::integer,0);
-    v_new := (v_old + v_d1 + v_d2) % 72;
+    v_new := (v_old + v_d1 + v_d2) % 76;
     v_cash := coalesce((v_player->>'cash')::integer,1500);
-    if v_old + v_d1 + v_d2 >= 72 then
+    if v_old + v_d1 + v_d2 >= 76 then
       v_cash := v_cash + 200;
       v_logs := v_logs || jsonb_build_array(to_jsonb((v_player->>'name') || ' đi qua Xuất phát, nhận 200 đồng.'));
     end if;
@@ -234,20 +234,20 @@ begin
     if v_new = 0 then
       v_cash := v_cash + 200;
       v_logs := v_logs || jsonb_build_array(to_jsonb((v_player->>'name') || ' dừng tại Xuất phát, nhận 200 đồng.'));
-    elsif v_new = 16 then
+    elsif v_new in (12,44) then
       v_cash := v_cash - 100;
       v_logs := v_logs || jsonb_build_array(to_jsonb((v_player->>'name') || ' nộp thuế 100 đồng.'));
-    elsif v_new in (8,32,48,64) then
+    elsif v_new in (6,25,31,50,63,69,74) then
       v_delta := (array[-100,-80,50,100,150])[1+floor(random()*5)::integer];
       v_cash := v_cash + v_delta;
       v_logs := v_logs || jsonb_build_array(to_jsonb((v_player->>'name') || ' rút thẻ: ' ||
         case when v_delta >= 0 then 'nhận ' else 'trả ' end || abs(v_delta)::text || ' đồng.'));
-    elsif v_new = 56 then
-      v_new := 24;
+    elsif v_new = 57 then
+      v_new := 19;
       v_logs := v_logs || jsonb_build_array(to_jsonb((v_player->>'name') || ' bị đưa đến Nhà tù.'));
-    elsif v_new in (24,40) then
+    elsif v_new in (19,38) then
       v_logs := v_logs || jsonb_build_array(to_jsonb((v_player->>'name') || ' dừng tại ' ||
-        case when v_new=24 then 'Nhà tù.' else 'Bãi đỗ xe.' end));
+        case when v_new=19 then 'Nhà tù.' else 'Bãi đỗ xe.' end));
     else
       v_owner := v_owners->>v_new::text;
       if v_owner is null then
@@ -261,7 +261,8 @@ begin
         update public.game_rooms set state=v_state,updated_at=now() where id=p_room_id returning * into v_room;
         return jsonb_build_object('room',to_jsonb(v_room),'state',v_state);
       elsif v_owner <> auth.uid()::text then
-        v_n := v_new - 1 - ((v_new - 1) / 8);
+        select count(*)::integer into v_n from generate_series(0,v_new-1) as g(i)
+        where i not in (0,6,12,19,25,31,38,44,50,57,63,69,74);
         v_price := 100 + v_n*10;
         v_rent := greatest(20,round(v_price*0.18)::integer);
         v_cash := v_cash - v_rent;
@@ -295,7 +296,8 @@ begin
       raise exception 'Không có ô đất đang chờ xử lý.';
     end if;
     v_idx := (v_state->>'pending_property')::integer;
-    v_n := v_idx - 1 - ((v_idx - 1) / 8);
+    select count(*)::integer into v_n from generate_series(0,v_idx-1) as g(i)
+      where i not in (0,6,12,19,25,31,38,44,50,57,63,69,74);
     v_price := 100 + v_n*10;
     if p_action='buy' then
       if coalesce((v_player->>'cash')::integer,0) < v_price then raise exception 'Bạn không đủ tiền mua tỉnh này.'; end if;
